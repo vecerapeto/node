@@ -1,0 +1,29 @@
+Založení projektu 
+adresář
+node-api/
+Soubor package.json obsahuje základní informace o projektu,
+jméno autora, popis, verzi, odkaz na git repozitář, seznam závislostí a
+také skripty na spouštění projektu z příkazové řádky.
+npm init --yes
+Instalace frameworku Express
+npm install express@~4.18.1
+index.js
+const express = require('express');
+const app = express();
+const port = 3000;
+
+app.get('/', (req, res) => {
+    res.send('Hello World!');
+});
+
+app.listen(port, () => console.log("Listening on port " + port + "..."));
+
+
+node index.js
+app.get('/api', (req, res) => {
+    res.send([10, 20, 30]);
+});
+node index.js
+app.get('/reverse/:text', (req, res) => {
+    res.send([...req.params.text].reverse().join(''));
+});
